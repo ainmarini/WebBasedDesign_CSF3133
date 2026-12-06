@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CGPA Calculator</title>
+</head>
+<body>
+
+  <h2>CGPA Calculator</h2>
+
+  <label>Student Name: </label>
+  <input type="text" id="studentName" value="Aisyah">
+  <br><br>
+
+  <label>Credit Hours: </label>
+  <input type="number" id="creditHours" placeholder="e.g. 3">
+  <label>Grade Point: </label>
+  <input type="number" id="gradePoint" step="0.01" placeholder="e.g. 3.50">
+  <button onclick="addCourse()">Add Course</button>
+
+  <ul id="courseList"></ul>
+
+  <button onclick="calculateCGPA()">Calculate CGPA</button>
+  <button onclick="restartCalculator()">Restart</button>
+
+  <hr>
+
+  <div id="result"></div>
+
+  <script>
+    let courses = [];
+
+    function addCourse() {
+      let credit = parseFloat(document.getElementById("creditHours").value);
+      let grade = parseFloat(document.getElementById("gradePoint").value);
+
+      if (isNaN(credit) || isNaN(grade) || credit <= 0) {
+        alert("Please enter valid credit hours and grade point.");
+        return;
+      }
+
+      courses.push({
+        creditHours: credit,
+        gradePoint: grade
+      });
+
+      let list = document.getElementById("courseList");
+      list.innerHTML += "<li>Course " + courses.length + ": " + credit + " credit hours, " + grade.toFixed(2) + " grade point</li>";
+
+      document.getElementById("creditHours").value = "";
+      document.getElementById("gradePoint").value = "";
+    }
+
+    function calculateCGPA() {
+      if (courses.length === 0) {
+        alert("Please add at least one course first.");
+        return;
+      }
+
+      let name = document.getElementById("studentName").value;
+      let totalCreditHours = 0;
+      let totalGradePoints = 0;
+
+      for (let i = 0; i < courses.length; i++) {
+        totalCreditHours += courses[i].creditHours;
+        totalGradePoints += courses[i].creditHours * courses[i].gradePoint;
+      }
+
+      let cgpa = totalGradePoints / totalCreditHours;
+      let status = "";
+
+      if (cgpa >= 3.70) {
+        status = "Dean's List";
+      } else if (cgpa >= 3.00) {
+        status = "Good";
+      } else if (cgpa >= 2.00) {
+        status = "Pass";
+      } else {
+        status = "Probation";
+      }
+
+      document.getElementById("result").innerHTML =
+        "Student Name: " + name + "<br>" +
+        "Total Credit Hours: " + totalCreditHours + "<br>" +
+        "Total Grade Points: " + totalGradePoints.toFixed(2) + "<br>" +
+        "CGPA: " + cgpa.toFixed(2) + "<br>" +
+        "Academic Status: " + status;
+    }
+
+    function restartCalculator() {
+      let again = confirm("Do you want to calculate again?");
+      if (again) {
+        courses = [];
+        document.getElementById("studentName").value = "";
+        document.getElementById("courseList").innerHTML = "";
+        document.getElementById("result").innerHTML = "";
+      }
+    }
+  </script>
+
+</body>
+</html>
